@@ -8,18 +8,24 @@ import { VerdictReveal } from '@/components/VerdictReveal';
 import { Metrics } from '@/components/Metrics';
 import { AudioEngine } from '@/components/AudioEngine';
 import { FastActionBtn } from '@/components/FastActionBtn';
-import { ChevronDown, Scale, ShieldAlert } from 'lucide-react';
+import { Scale, ShieldAlert } from 'lucide-react';
 
 export default function Home() {
   const [juryConfidence, setJuryConfidence] = useState(50);
   const [judgeApproval, setJudgeApproval] = useState(50);
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<{
+    question: string;
+    answer: string;
+    outcomeType: string;
+    feedback: string;
+  }[]>([]);
   const [phase, setPhase] = useState<'briefing' | 'trial' | 'verdict'>('briefing');
   const [soundEffect, setSoundEffect] = useState<string | undefined>(undefined);
   const [textToRead, setTextToRead] = useState<string | undefined>(undefined);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsClient(true);
   }, []);
 
@@ -35,7 +41,12 @@ export default function Home() {
     setJudgeApproval(prev => Math.min(100, Math.max(0, prev + judge)));
   };
 
-  const handleComplete = (finalHistory: any[]) => {
+  const handleComplete = (finalHistory: {
+    question: string;
+    answer: string;
+    outcomeType: string;
+    feedback: string;
+  }[]) => {
     setHistory(finalHistory);
     setPhase('verdict');
     setSoundEffect('https://assets.mixkit.co/active_storage/sfx/2012/2012-preview.mp3'); 

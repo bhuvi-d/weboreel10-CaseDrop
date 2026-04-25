@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { CASE_DROP_DATA } from '@/data/case';
-import { FileText, Clock, User, ShieldCheck, AlertCircle, TrendingUp, TrendingDown, Eye } from 'lucide-react';
+import { FileText, User, ShieldCheck, AlertCircle, TrendingUp, TrendingDown, Eye } from 'lucide-react';
 
 export const CaseDossier: React.FC<{ onTextToRead?: (text: string) => void }> = ({ onTextToRead }) => {
   const { scrollYProgress } = useScroll();
@@ -98,7 +98,7 @@ export const CaseDossier: React.FC<{ onTextToRead?: (text: string) => void }> = 
             </div>
 
             <div className="relative p-8 bg-legal-navy/5 rounded border-l-4 border-legal-navy font-serif italic text-lg text-legal-charcoal/80 leading-relaxed">
-              <span className="absolute top-2 left-2 text-4xl text-legal-navy/10">"</span>
+              <span className="absolute top-2 left-2 text-4xl text-legal-navy/10">&quot;</span>
               {CASE_DROP_DATA.client.statement}
             </div>
           </motion.div>
@@ -123,7 +123,7 @@ export const CaseDossier: React.FC<{ onTextToRead?: (text: string) => void }> = 
                   <span className="text-[9px] font-black uppercase tracking-widest text-legal-gold/60">{media.source}</span>
                   {media.sentiment === 'hostile' ? <TrendingDown size={14} className="text-red-500" /> : <TrendingUp size={14} className="text-green-500" />}
                 </div>
-                <p className="text-sm font-bold text-white/90 leading-snug group-hover:text-white transition-colors">"{media.headline}"</p>
+                <p className="text-sm font-bold text-white/90 leading-snug group-hover:text-white transition-colors">&quot;{media.headline}&quot;</p>
               </motion.div>
             ))}
           </div>
@@ -154,7 +154,7 @@ export const CaseDossier: React.FC<{ onTextToRead?: (text: string) => void }> = 
                   </div>
                 </div>
                 <p className="text-sm italic text-legal-charcoal/70 leading-relaxed bg-white p-4 rounded border border-legal-charcoal/5">
-                  "{witness.statement}"
+                  &quot;{witness.statement}&quot;
                 </p>
               </motion.div>
             ))}

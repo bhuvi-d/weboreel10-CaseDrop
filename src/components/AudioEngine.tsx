@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Volume2, VolumeX, Mic2, Activity } from 'lucide-react';
+import { Volume2, VolumeX, Activity } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface AudioEngineProps {
   playEffect?: string;
@@ -109,5 +110,3 @@ export const AudioEngine: React.FC<AudioEngineProps> = ({ playEffect, readText }
     </div>
   );
 };
-
-import { AnimatePresence, motion } from 'framer-motion';

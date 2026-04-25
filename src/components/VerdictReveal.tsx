@@ -3,13 +3,18 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CASE_DROP_DATA } from '@/data/case';
-import { Trophy, XCircle, AlertTriangle, RefreshCw, Share2, Award, Briefcase, Scale, ShieldCheck, Zap } from 'lucide-react';
+import { Trophy, XCircle, AlertTriangle, RefreshCw, Share2, Scale, ShieldCheck, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface VerdictRevealProps {
   juryConfidence: number;
   judgeApproval: number;
-  history: any[];
+  history: {
+    question: string;
+    answer: string;
+    outcomeType: string;
+    feedback: string;
+  }[];
   onReplay: () => void;
   onTextToRead?: (text: string) => void;
 }
@@ -65,7 +70,7 @@ export const VerdictReveal: React.FC<VerdictRevealProps> = ({
 
       const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
 
-      const interval: any = setInterval(function() {
+      const interval: NodeJS.Timeout = setInterval(function() {
         const timeLeft = animationEnd - Date.now();
 
         if (timeLeft <= 0) {
@@ -136,7 +141,7 @@ export const VerdictReveal: React.FC<VerdictRevealProps> = ({
                   <div className="text-6xl font-serif text-legal-charcoal leading-none">{outcome.style}</div>
                   <p className="text-legal-charcoal/70 leading-relaxed text-xl font-medium">
                     {outcome.vibe} 
-                    The records of the {CASE_DROP_DATA.client.name} trial have been sealed and entered into the firm's legacy archives.
+                    Your handling of the {CASE_DROP_DATA.client.name} case has been logged into the firm&apos;s central archives.
                   </p>
                 </div>
                 

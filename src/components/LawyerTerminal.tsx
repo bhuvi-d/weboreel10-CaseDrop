@@ -3,11 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CASE_DROP_DATA, Question } from '@/data/case';
-import { ChevronRight, Gavel, Scale, ShieldAlert, Sparkles } from 'lucide-react';
+import { ChevronRight, Scale, Sparkles } from 'lucide-react';
 
 interface LawyerTerminalProps {
   onScoreChange: (jury: number, judge: number) => void;
-  onComplete: (history: any[]) => void;
+  onComplete: (history: {
+    question: string;
+    answer: string;
+    outcomeType: string;
+    feedback: string;
+  }[]) => void;
   onSoundEffect: (effect: string) => void;
   onTextToRead?: (text: string) => void;
 }
@@ -19,7 +24,12 @@ export const LawyerTerminal: React.FC<LawyerTerminalProps> = ({
   onTextToRead
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<{
+    question: string;
+    answer: string;
+    outcomeType: string;
+    feedback: string;
+  }[]>([]);
   const [isFinished, setIsFinished] = useState(false);
 
   const currentQuestion = CASE_DROP_DATA.questions[currentIdx];
